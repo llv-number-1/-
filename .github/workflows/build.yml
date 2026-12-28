@@ -17,8 +17,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: gradle build
+      - name: Find and build mod
+        run: |
+          PROJECT_DIR=$(dirname "$(find . -name build.gradle -print -quit)")
+          echo "Building in: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: godmod-neoforge-1.21.1
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
